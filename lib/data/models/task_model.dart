@@ -1,6 +1,6 @@
 import 'package:task/domain/entity/task.dart';
 
-class TaskModel extends Task {
+class TaskModel extends TaskEntity {
   TaskModel({
     required super.id,
     required super.title,

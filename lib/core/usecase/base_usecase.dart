@@ -1,9 +1,12 @@
+import 'package:dartz/dartz.dart';
+import 'package:task/core/error/failure.dart';
+
 abstract class BaseUseCase<T> {
   const BaseUseCase();
-  Future<T> call();
+  Future<Either<Failure, T>> call();
 }
 
 abstract class BaseUseCaseParams<T, Parameters> {
   const BaseUseCaseParams();
-  Future<T> call(Parameters params);
+  Future<Either<Failure, T>> call(Parameters params);
 }

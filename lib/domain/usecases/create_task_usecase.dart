@@ -1,3 +1,5 @@
+import 'package:dartz/dartz.dart';
+import 'package:task/core/error/failure.dart';
 import 'package:task/core/usecase/base_usecase.dart';
 import 'package:task/domain/repository/base_task_repository.dart';
 
@@ -6,8 +8,12 @@ class CreateTaskUseCase implements BaseUseCaseParams<void, CreateTaskParameters>
   final BaseTaskRepository repository;
 
   @override
-  Future<void> call(CreateTaskParameters params) async {
-    await repository.createTask(title: params.title, tag: params.tag, createdAt: params.createdAt);
+  Future<Either<Failure, void>> call(CreateTaskParameters params) async {
+    return await repository.createTask(
+      title: params.title,
+      tag: params.tag,
+      createdAt: params.createdAt,
+    );
   }
 }
 
