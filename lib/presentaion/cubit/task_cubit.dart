@@ -1,6 +1,5 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:task/data/models/task_model.dart';
 import 'package:task/domain/entity/task.dart';
 import 'package:task/domain/usecases/create_task_usecase.dart';
 import 'package:task/domain/usecases/get_all_tasks_usecase.dart';

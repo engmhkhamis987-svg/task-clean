@@ -10,13 +10,13 @@ class TaskModel extends TaskEntity {
 
   factory TaskModel.fromJson(Map<String, dynamic> json) {
     return TaskModel(
-      id: json["id"],
+      id: int.parse(json["id"]),
       title: json["title"],
       tag: json["tag"],
       createdAt: DateTime.parse(json["createdAt"]),
     );
   }
-  Map<String, String> toJson() {
+  Map<String, dynamic> toJson() {
     return {"id": id, "title": title, "tag": tag, "createdAt": createdAt.toIso8601String()};
   }
 

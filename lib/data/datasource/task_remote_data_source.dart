@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:http/http.dart' as http;
 import 'package:task/core/error/exception.dart';
 import 'package:task/core/network/api_constance.dart';
@@ -27,8 +29,10 @@ class TaskRemoteDataSource implements BaseTaskRemoteDataSource {
   @override
   Future<List<TaskModel>> fetchAllTasks() async {
     final response = await client.get(Uri.parse(ApiConstance.fetchAllTasks));
+
+    final responsebody = jsonDecode(response.body);
     if (response.statusCode >= 200 && response.statusCode < 300) {
-      return List<TaskModel>.from((response.body as List).map((x) => TaskModel.fromJson(x)));
+      return List<TaskModel>.from((responsebody as List).map((x) => TaskModel.fromJson(x)));
     } else {
       throw ServerException(response.statusCode, response.body);
     }

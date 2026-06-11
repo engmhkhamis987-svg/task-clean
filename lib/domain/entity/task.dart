@@ -1,5 +1,5 @@
 class TaskEntity {
-  final String id;
+  final int id;
   final String title;
   final String tag;
   final DateTime createdAt;
